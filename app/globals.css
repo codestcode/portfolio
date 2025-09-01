@@ -1,0 +1,392 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to purple-accented color palette with complementary neutrals */
+  --background: oklch(0.99 0.005 270); /* Very light purple tint */
+  --foreground: oklch(0.15 0.02 270); /* Dark purple-gray for text */
+  --card: oklch(0.98 0.01 270); /* Light purple card background */
+  --card-foreground: oklch(0.15 0.02 270);
+  --popover: oklch(0.99 0.005 270);
+  --popover-foreground: oklch(0.15 0.02 270);
+  --primary: oklch(0.55 0.18 285); /* Rich purple primary */
+  --primary-foreground: oklch(0.98 0.01 270);
+  --secondary: oklch(0.92 0.02 270); /* Light purple secondary */
+  --secondary-foreground: oklch(0.25 0.05 270);
+  --muted: oklch(0.95 0.01 270); /* Muted purple background */
+  --muted-foreground: oklch(0.45 0.05 270);
+  --accent: oklch(0.65 0.15 300); /* Bright purple accent */
+  --accent-foreground: oklch(0.98 0.01 270);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.88 0.02 270); /* Purple-tinted borders */
+  --input: oklch(0.96 0.01 270);
+  --ring: oklch(0.55 0.18 285 / 0.3); /* Semi-transparent primary */
+  --chart-1: oklch(0.55 0.18 285);
+  --chart-2: oklch(0.65 0.15 300);
+  --chart-3: oklch(0.45 0.12 260);
+  --chart-4: oklch(0.75 0.1 320);
+  --chart-5: oklch(0.35 0.08 240);
+  --radius: 0.75rem; /* Modern rounded corners */
+  --sidebar: oklch(0.99 0.005 270);
+  --sidebar-foreground: oklch(0.15 0.02 270);
+  --sidebar-primary: oklch(0.55 0.18 285);
+  --sidebar-primary-foreground: oklch(0.98 0.01 270);
+  --sidebar-accent: oklch(0.65 0.15 300);
+  --sidebar-accent-foreground: oklch(0.98 0.01 270);
+  --sidebar-border: oklch(0.88 0.02 270);
+  --sidebar-ring: oklch(0.55 0.18 285 / 0.3);
+}
+
+.dark {
+  /* Enhanced dark mode with purple accents */
+  --background: oklch(0.08 0.01 270); /* Dark purple-black */
+  --foreground: oklch(0.95 0.01 270); /* Light purple-white */
+  --card: oklch(0.12 0.02 270); /* Dark purple card */
+  --card-foreground: oklch(0.95 0.01 270);
+  --popover: oklch(0.08 0.01 270);
+  --popover-foreground: oklch(0.95 0.01 270);
+  --primary: oklch(0.7 0.15 285); /* Bright purple in dark mode */
+  --primary-foreground: oklch(0.08 0.01 270);
+  --secondary: oklch(0.18 0.03 270); /* Dark purple secondary */
+  --secondary-foreground: oklch(0.95 0.01 270);
+  --muted: oklch(0.15 0.02 270); /* Dark muted purple */
+  --muted-foreground: oklch(0.65 0.05 270);
+  --accent: oklch(0.75 0.12 300); /* Bright accent in dark */
+  --accent-foreground: oklch(0.08 0.01 270);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.95 0.01 270);
+  --border: oklch(0.22 0.03 270); /* Dark purple borders */
+  --input: oklch(0.15 0.02 270);
+  --ring: oklch(0.7 0.15 285 / 0.4);
+  --chart-1: oklch(0.7 0.15 285);
+  --chart-2: oklch(0.75 0.12 300);
+  --chart-3: oklch(0.6 0.1 260);
+  --chart-4: oklch(0.8 0.08 320);
+  --chart-5: oklch(0.5 0.06 240);
+  --sidebar: oklch(0.08 0.01 270);
+  --sidebar-foreground: oklch(0.95 0.01 270);
+  --sidebar-primary: oklch(0.7 0.15 285);
+  --sidebar-primary-foreground: oklch(0.08 0.01 270);
+  --sidebar-accent: oklch(0.75 0.12 300);
+  --sidebar-accent-foreground: oklch(0.08 0.01 270);
+  --sidebar-border: oklch(0.22 0.03 270);
+  --sidebar-ring: oklch(0.7 0.15 285 / 0.4);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Updated font families to Inter and Poppins */
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body transition-colors duration-300;
+    /* Enhanced animated gradient background with more dynamic colors */
+    background: linear-gradient(
+      -45deg,
+      oklch(from var(--background) l c h) 0%,
+      oklch(0.55 0.18 285 / 0.12) 15%,
+      oklch(0.65 0.15 300 / 0.08) 35%,
+      oklch(from var(--primary) l c h / 0.1) 50%,
+      oklch(0.75 0.12 320 / 0.06) 65%,
+      oklch(from var(--accent) l c h / 0.08) 85%,
+      oklch(from var(--background) l c h) 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  /* Enhanced gradient animation with more fluid movement */
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    25% {
+      background-position: 100% 25%;
+    }
+    50% {
+      background-position: 100% 75%;
+    }
+    75% {
+      background-position: 0% 75%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Added animated purple orbs floating in background */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 15% 25%, oklch(0.55 0.18 285 / 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 85% 75%, oklch(0.65 0.15 300 / 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 45% 10%, oklch(0.75 0.12 320 / 0.08) 0%, transparent 35%),
+      radial-gradient(circle at 70% 90%, oklch(0.45 0.12 260 / 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 25% 60%, oklch(0.6 0.16 295 / 0.06) 0%, transparent 30%);
+    animation: floatingOrbs 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -2;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 60% 40%, oklch(0.7 0.15 285 / 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 30% 80%, oklch(0.55 0.18 305 / 0.1) 0%, transparent 45%),
+      radial-gradient(circle at 80% 15%, oklch(0.65 0.14 275 / 0.06) 0%, transparent 35%);
+    animation: floatingOrbs 25s ease-in-out infinite reverse;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes floatingOrbs {
+    0%,
+    100% {
+      transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
+      opacity: 0.8;
+    }
+    25% {
+      transform: translateY(-30px) translateX(20px) rotate(90deg) scale(1.1);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(20px) translateX(-15px) rotate(180deg) scale(0.9);
+      opacity: 0.6;
+    }
+    75% {
+      transform: translateY(-15px) translateX(25px) rotate(270deg) scale(1.05);
+      opacity: 0.9;
+    }
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  /* Enhanced animated background with floating particles */
+  .cool-background {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cool-background::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 80%, oklch(from var(--primary) l c h / 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, oklch(from var(--accent) l c h / 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, oklch(from var(--primary) l c h / 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 60% 70%, oklch(from var(--accent) l c h / 0.06) 0%, transparent 40%);
+    animation: float 25s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .cool-background::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 70% 30%, oklch(from var(--accent) l c h / 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 30% 60%, oklch(from var(--primary) l c h / 0.08) 0%, transparent 45%);
+    animation: float 30s ease-in-out infinite reverse;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Enhanced floating particles with more dynamic movement */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg) scale(1);
+    }
+    25% {
+      transform: translateY(-40px) rotate(3deg) scale(1.08);
+    }
+    50% {
+      transform: translateY(25px) rotate(-2deg) scale(0.92);
+    }
+    75% {
+      transform: translateY(-20px) rotate(2.5deg) scale(1.05);
+    }
+  }
+
+  /* Enhanced glass morphism with better backdrop blur */
+  .glass-card {
+    background: oklch(from var(--card) l c h / 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid oklch(from var(--primary) l c h / 0.2);
+    box-shadow: 0 8px 32px oklch(from var(--primary) l c h / 0.15), inset 0 1px 0
+      oklch(from var(--background) l c h / 0.3), 0 0 0 1px oklch(from var(--primary) l c h / 0.08), 0 4px 16px
+      oklch(0.55 0.18 285 / 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: oklch(from var(--primary) l c h / 0.4);
+    box-shadow: 0 12px 40px oklch(from var(--primary) l c h / 0.2), inset 0 1px 0
+      oklch(from var(--background) l c h / 0.4), 0 0 0 1px oklch(from var(--primary) l c h / 0.12), 0 8px 24px
+      oklch(0.55 0.18 285 / 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Added gradient text utility */
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(from var(--primary) l c h), oklch(from var(--accent) l c h));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Added floating animation for cards */
+  .floating-card {
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes cardFloat {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Enhanced button styles with dark/light mode support and animations */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 
+           border border-primary/20 shadow-lg shadow-primary/25
+           transition-all duration-300 ease-out
+           hover:shadow-xl hover:shadow-primary/40 hover:scale-105
+           active:scale-95 active:shadow-md;
+    background: linear-gradient(135deg, oklch(from var(--primary) l c h), oklch(from var(--primary) calc(l * 0.9) c h));
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80
+           border border-border shadow-md
+           transition-all duration-300 ease-out
+           hover:shadow-lg hover:scale-105 hover:border-primary/30
+           active:scale-95;
+    background: oklch(from var(--secondary) l c h / 0.8);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-primary border-2 border-primary/60
+           hover:bg-primary hover:text-primary-foreground
+           shadow-md shadow-primary/10
+           transition-all duration-300 ease-out
+           hover:shadow-lg hover:shadow-primary/30 hover:scale-105
+           active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-foreground hover:bg-accent/20 hover:text-accent-foreground
+           border border-transparent hover:border-accent/30
+           transition-all duration-300 ease-out
+           hover:shadow-md hover:scale-105
+           active:scale-95;
+  }
+
+  /* Added pulse animation for interactive elements */
+  .btn-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  /* Added glow effect for primary buttons */
+  .btn-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-glow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, oklch(from var(--primary-foreground) l c h / 0.4), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-glow:hover::before {
+    left: 100%;
+  }
+}
